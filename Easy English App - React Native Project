@@ -1,0 +1,207 @@
+
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
+
+const normalTexts = {
+  title: 'Taraazu Agent Dashboard',
+  welcome: 'Welcome to your dashboard',
+  today: "Today's Collection",
+  pickups: 'Total Pickups',
+  weight: 'Total Weight',
+  earnings: 'Total Earnings',
+  start: 'Start New Pickup',
+  history: 'Collection History',
+  receipt: 'View Receipt',
+  customer: 'Household Details',
+  status: 'Collection Status',
+  help: 'Need Help?',
+};
+
+const easyTexts = {
+  title: 'Taraazu Agent Home',
+  welcome: 'Welcome',
+  today: 'Waste Collected Today',
+  pickups: 'Pickups Done',
+  weight: 'Waste Weight',
+  earnings: 'Money Earned',
+  start: 'Collect Waste',
+  history: 'Past Collections',
+  receipt: 'See Receipt',
+  customer: 'Home Details',
+  status: 'Pickup Status',
+  help: 'Get Help',
+};
+
+const moneyTexts = {
+  amount: 'Payment Amount',
+  total: 'Total Payment',
+};
+
+const formatMoney = (paise) => {
+  const value = Math.trunc(paise);
+  const rupees = Math.floor(value / 100);
+  const cents = value % 100;
+  const grouped = String(rupees).replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    ','
+  );
+  return `₹${grouped}.${String(cents).padStart(2, '0')}`;
+};
+
+export default function App() {
+  const [easyMode, setEasyMode] = useState(false);
+
+  const words = easyMode ? easyTexts : normalTexts;
+
+  const items = [
+    ['today', 'Today', '12'],
+    ['pickups', 'Pickups', '8'],
+    ['weight', 'Weight', '25 kg'],
+    ['earnings', 'Earnings', formatMoney(123456)],
+  ];
+
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.title}>{words.title}</Text>
+      <Text style={styles.welcome}>{words.welcome}</Text>
+
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => setEasyMode(!easyMode)}
+      >
+        <Text style={styles.buttonText}>
+          {easyMode ? 'Switch to Normal English' : 'Switch to Easy English'}
+        </Text>
+      </TouchableOpacity>
+
+      <View style={styles.card}>
+        <Text style={styles.heading}>{words.today}</Text>
+
+        {items.map(([key, label, value]) => (
+          <View style={styles.item} key={key}>
+            <Text style={styles.label}>
+              {key === 'today'
+                ? words.today
+                : key === 'pickups'
+                ? words.pickups
+                : key === 'weight'
+                ? words.weight
+                : words.earnings}
+            </Text>
+            <Text style={styles.value}>{value}</Text>
+          </View>
+        ))}
+      </View>
+
+      {[
+        words.start,
+        words.history,
+        words.receipt,
+        words.customer,
+        words.status,
+        words.help,
+      ].map((label, index) => (
+        <View style={styles.menu} key={index}>
+          <Text style={styles.menuText}>{label}</Text>
+        </View>
+      ))}
+
+      <View style={styles.payment}>
+        <Text style={styles.heading}>{moneyTexts.amount}</Text>
+        <Text style={styles.money}>{formatMoney(123456)}</Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flexGrow: 1,
+    backgroundColor: '#F2F7F4',
+    padding: 20,
+    paddingTop: 55,
+  },
+  title: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    color: '#176B45',
+    textAlign: 'center',
+  },
+  welcome: {
+    fontSize: 16,
+    textAlign: 'center',
+    marginVertical: 12,
+    color: '#555',
+  },
+  button: {
+    backgroundColor: '#176B45',
+    padding: 15,
+    borderRadius: 10,
+    marginVertical: 15,
+  },
+  buttonText: {
+    color: '#fff',
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  card: {
+    backgroundColor: '#fff',
+    padding: 18,
+    borderRadius: 14,
+    marginBottom: 15,
+  },
+  heading: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#176B45',
+    marginBottom: 12,
+  },
+  item: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderColor: '#eee',
+  },
+  label: {
+    fontSize: 15,
+    color: '#333',
+    flexShrink: 1,
+  },
+  value: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#176B45',
+  },
+  menu: {
+    backgroundColor: '#fff',
+    padding: 17,
+    borderRadius: 10,
+    marginVertical: 5,
+  },
+  menuText: {
+    fontSize: 16,
+    color: '#222',
+    fontWeight: '600',
+  },
+  payment: {
+    backgroundColor: '#E0F2E8',
+    padding: 18,
+    borderRadius: 12,
+    marginTop: 15,
+    marginBottom: 25,
+  },
+  money: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    color: '#176B45',
+  },
+});
