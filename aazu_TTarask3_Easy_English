@@ -1,0 +1,124 @@
+
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  StyleSheet
+} from 'react-native';
+
+const en = {
+  title: 'Welcome to Taraazu',
+  pickup: 'Schedule your waste pickup',
+  payment: 'View your payment details',
+  receipt: 'Download your receipt',
+  history: 'Check your pickup history',
+  rate: 'Rate your collection agent',
+  date: 'Change your pickup date',
+  location: 'Update your address',
+  support: 'Contact customer support',
+  referral: 'Invite your friends',
+  balance: 'Check your wallet balance',
+  thanks: 'Thank you for using Taraazu'
+};
+
+const easy = {
+  title: 'Welcome to Taraazu',
+  pickup: 'Book a waste pickup',
+  payment: 'See your payment',
+  receipt: 'Get your receipt',
+  history: 'See past pickups',
+  rate: 'Give a rating',
+  date: 'Change pickup day',
+  location: 'Change your address',
+  support: 'Get help',
+  referral: 'Tell friends about us',
+  balance: 'See your money',
+  thanks: 'Thanks for using Taraazu'
+};
+
+const paiseToRupees = (paise) => {
+  return '₹' + (paise / 100).toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+};
+
+export default function App() {
+  const [isEasy, setIsEasy] = useState(false);
+  const words = isEasy ? easy : en;
+
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.heading}>Taraazu App</Text>
+
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => setIsEasy(!isEasy)}
+      >
+        <Text style={styles.buttonText}>
+          {isEasy ? 'Switch to Normal English' : 'Switch to Easy English'}
+        </Text>
+      </TouchableOpacity>
+
+      {Object.values(words).map((item, index) => (
+        <View key={index} style={styles.card}>
+          <Text style={styles.text}>{item}</Text>
+        </View>
+      ))}
+
+      <Text style={styles.heading}>Money Converter</Text>
+
+      {[0, 5, 100000000].map((value) => (
+        <Text key={value} style={styles.money}>
+          {value} paise = {paiseToRupees(value)}
+        </Text>
+      ))}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    padding: 20,
+    paddingTop: 40,
+    backgroundColor: '#f1f5f9',
+    flexGrow: 1
+  },
+  heading: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    marginVertical: 20,
+    color: '#1e293b'
+  },
+  button: {
+    backgroundColor: '#2563eb',
+    padding: 15,
+    borderRadius: 10,
+    marginBottom: 15
+  },
+  buttonText: {
+    color: 'white',
+    fontSize: 16,
+    textAlign: 'center',
+    fontWeight: 'bold'
+  },
+  card: {
+    backgroundColor: 'white',
+    padding: 15,
+    marginVertical: 5,
+    borderRadius: 8
+  },
+  text: {
+    fontSize: 16,
+    color: '#222'
+  },
+  money: {
+    fontSize: 16,
+    backgroundColor: 'white',
+    padding: 12,
+    marginVertical: 5,
+    borderRadius: 8
+  }
+});
